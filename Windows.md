@@ -7,7 +7,7 @@ The binary release requires Windows Vista, Windows Server 2008, or newer.  This 
 For all 16-bit and 32-bit versions of Windows XP, Windows Server 2003, and older, use the MS-DOS build.
 
 ### Architectures
-The binaries are compiled for x86 and x64 versions of Windows.  Both binaries are for Intel processors, and would need to run under emulation on ARM.
+The binaries are compiled for x86 and x64 versions of Windows.  Both binaries are for Intel processors (x86 and x64/x86S), and would need to run under emulation on ARM.
 
 While I'm sure this app will compile on ARM just fine, I don't have the tools, resources, or knowledge to set up a development environment for that.  If you know how (or want to compile the code for me), let me know!
 
