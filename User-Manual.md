@@ -97,10 +97,13 @@ This will make an APRS packet with the following information:
 * and the barometric pressure is 1000 millibars.
 
 ## Mapping APRS Data
-`aprs-weather-submit` does not do any mapping on its own.  However, there are several websites that will collect APRS-IS data and display it on a map.  The most popular one seems to be [APRS.fi](https://APRS.fi).
+`aprs-weather-submit` does not do any mapping on its own, other than sending packets with location information.  There are several websites that will collect APRS-IS data and display it on a map.  The most popular one seems to be [APRS.fi](https://APRS.fi).  If you send an APRS packet, that site will eventually hear about it, log it, and display it.
 
 ## Tips
-### Make a wrapper and save yourself some typing
+### There is no undo!
+If you mistype something and send it to the APRS-IS network, it's permanent!  All you can do is correct your input and send a second packet.
+
+### Make a wrapper and save yourself some typing.
 While this app doesn't have a way to save preferences or commonly-used options (yet?), you can write a wrapper script to "pre-fill" some data.  This is what I use on my computer, a little script I call `aprs-weather-report`:
 ```bash
 #!/bin/bash
