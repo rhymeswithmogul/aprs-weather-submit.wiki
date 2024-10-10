@@ -6,7 +6,7 @@ Linux.
 
 ## How to Get It
 
-### Use my <abbr title="Personal Package Archive">PPA</abbr> (for Ubuntu and other Debian-based Linuxes)
+### Use my <abbr title="Personal Package Archive">PPA</abbr> (for Ubuntu, Raspbian, and other Debian-based Linuxes)
 The simplest way to install my app and have it update automatically is to add [my PPA](https://launchpad.net/~signofzeta/+archive/ubuntu/aprs-weather-submit).  Do this:
 
 ```bash
@@ -20,7 +20,7 @@ sudo apt update
 sudo apt install aprs-weather-submit
 ```
 
-### Use my PPA by adding it manually
+### Use my PPA by adding it manually (for Ubuntu, Raspbian, and other Debian-based Linuxes)
 If you don't want to use the `add-apt-repository` command, follow these instructions to do it the long way.
 
 ```bash
@@ -41,7 +41,13 @@ sudo apt update && sudo apt install -y aprs-weather-submit
 
 The PPA only supports Ubuntu distributions.  If you're running another Debian-based distribution, you may need replace that call to `lsb_release` with [the equivalent Ubuntu name](https://askubuntu.com/questions/445487/what-debian-version-are-the-different-ubuntu-versions-based-on#445496).
 
-### Installing a `.deb` file (Debian-based Linuxes)
+### Installing a `.deb` file (for all Debian-based Linuxes, including Raspbian and Ubuntu)
+Download the latest .deb file from the GitHub releases.  Then:
+```bash
+sudo dpkg -i the-file-your-downloaded.deb
+```
+
+Note that this does not add the APT sources, so you will need to update manually.
 
 ### Compiling from Source Code
 If you're not using a Debian-based version of Linux, more power to you!  Fortunately, I use the same tools that most Linux packages use, so this shouldn't be too bad.
