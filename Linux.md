@@ -25,13 +25,19 @@ If you don't want to use the `add-apt-repository` command, follow these instruct
 
 ```bash
 # Download my PPA's GPG key.
-curl https://keyserver.ubuntu.com/pks/lookup?op=get&search=0xee9de8a8ca2f3f87049a6424d6d3a14d49360d49 | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/colincogle-launchpad.gpg
+# We may or may not need to install cURL.
+sudo apt install curl -y
+curl 'https://keyserver.ubuntu.com/pks/lookup?op=get&search=0xee9de8a8ca2f3f87049a6424d6d3a14d49360d49' \
+        | gpg --dearmor \
+        | sudo tee /etc/apt/trusted.gpg.d/colincogle-launchpad.gpg > /dev/null
 
 # Create an APT source file.
 # NOTE:  If you are using a different version of Ubuntu, replace "noble" with your version name.
 # If you're using another Debian-based OS, [find and use the equivalent name](https://askubuntu.com/questions/445487/what-debian-version-are-the-different-ubuntu-versions-based-on#445496).
-echo "deb [signed-by=/etc/apt/trusted.gpg.d/colincogle-launchpad.gpg] https://ppa.launchpadcontent.net/signofzeta/aprs-weather-submit/ubuntu noble main" | sudo tee /etc/apt/sources.list.d/aprs-weather-submit.list
-echo "deb-src [signed-by=/etc/apt/trusted.gpg.d/colincogle-launchpad.gpg] https://ppa.launchpadcontent.net/signofzeta/aprs-weather-submit/ubuntu noble main" | sudo tee /etc/apt/sources.list.d/aprs-weather-submit.list
+echo "deb [signed-by=/etc/apt/trusted.gpg.d/colincogle-launchpad.gpg] https://ppa.launchpadcontent.net/signofzeta/aprs-weather-submit/ubuntu noble main" \
+        | sudo tee /etc/apt/sources.list.d/aprs-weather-submit.list
+echo "deb-src [signed-by=/etc/apt/trusted.gpg.d/colincogle-launchpad.gpg] https://ppa.launchpadcontent.net/signofzeta/aprs-weather-submit/ubuntu noble main" \
+        | sudo tee /etc/apt/sources.list.d/aprs-weather-submit.list
 sudo apt update && sudo apt install -y aprs-weather-submit
 ```
 
