@@ -103,8 +103,8 @@ This will make an APRS packet with the following information:
 ### There is no undo!
 If you mistype something and send it to the APRS-IS network, it's permanent!  All you can do is correct your input and send a second packet.
 
-### Why can't my app report (insert silly thing here)?
-This app only supports what APRS supports.  Considering that the creator, Bob Bruninga, is now a silent key, it's highly unlikely that we'll see new extensions to the APRS protocol, version 1.2.1.  I'm not going to create non-standard extensions, as no other software or hardware would support that.  If you want to specify some custom data, you can use the `--comment` parameter to type a little bit of freeform text.
+### How come I can't report <span aria-label="blank">__________</span>?
+This app only supports what APRS supports.  Considering that the creator, Bob Bruninga, is now a silent key, it's highly likely that APRS version 1.2.1 is the final version ever.  I'm not going to create non-standard extensions, as no other software or hardware would support that.  If you want to specify some custom data, you can use the `--comment` parameter to type a little bit of freeform text.
 
 For example, let's say you wanted to report the wind chill.  That's not supported by APRS, but you could do:
 ```bash
