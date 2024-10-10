@@ -36,6 +36,8 @@ echo "deb [signed-by=/etc/apt/trusted.gpg.d/colincogle-launchpad.gpg] https://pp
         | sudo tee /etc/apt/sources.list.d/aprs-weather-submit.list
 echo "deb-src [signed-by=/etc/apt/trusted.gpg.d/colincogle-launchpad.gpg] https://ppa.launchpadcontent.net/signofzeta/aprs-weather-submit/ubuntu $(lsb_release -sc) main" \
         | sudo tee /etc/apt/sources.list.d/aprs-weather-submit.list
+
+# Finally:
 sudo apt update && sudo apt install -y aprs-weather-submit
 ```
 
