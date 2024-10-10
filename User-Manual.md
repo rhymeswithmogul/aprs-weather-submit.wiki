@@ -125,3 +125,6 @@ aprs-weather-submit --callsign W1DNS \
 The `$*` is a Bash expression meaning "everything else I typed," or more specifically, all of the arguments I specified on the command line.
 
 Then, I can just do something like `aprs-weather-report --temperature-celsius 20` to send a report!
+
+### Please do not use this app for evil.
+APRS-IS passcodes are algorithmically-generated, and there's little to no security built into APRS itself (though the Tier 2 servers have some protections).  You can use this app to spam the APRS-IS network with incorrect, wrong, and misleading data (but you can do that over RF, too).  Please be good and don't make me regret making this tool.
