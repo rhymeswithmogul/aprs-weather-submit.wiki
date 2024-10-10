@@ -24,22 +24,29 @@ I don't have a proper build script for macOS just yet, but this is what I run on
 #### First Mac
 ```bash
 #!/bin/sh
-COMMON_ARGS="-Oz -std=gnu99 -fomit-frame-pointer -pipe -s src/*.h src/*.c -DHAVE_APRSIS_SUPPORT -DNDEBUG -lm"
+COMMON_ARGS="-Oz -std=gnu99 -fomit-frame-pointer -pipe -s src/*.h src/*.c -DHAVE_APRSIS_SUPPORT -lm"
 
 # Compile for 32-bit PowerPC.  Try to target the first version of macOS.
-gcc $COMMON_ARGS -DMACOSX_DEPLOYMENT_TARGET=10.0 -mmacosx-version-min=10.0 -arch ppc -o aprs-weather-submit-ppc
+gcc $COMMON_ARGS -DMACOSX_DEPLOYMENT_TARGET=10.0 -mmacosx-version-min=10.0 \
+       -arch ppc -o aprs-weather-submit-ppc
 
 # Compile for 64-bit PowerPC.  Though macOS 10.2 supported 64-bit command-line apps, I'm told, I wasn't able to use the MacOSX10.2.8 or MacOSX10.3 SDKs;  they wouldn't link correctly.  Thus, I'm targeting macOS 10.4.
-gcc $COMMON_ARGS -DMACOSX_DEPLOYMENT_TARGET=10.4 -mmacosx-version-min=10.4 -arch ppc64 -o aprs-weather-submit-ppc64 -maltivec -isysroot /Developer/SDKs/MacOSX10.4u.sdk
+gcc $COMMON_ARGS -DMACOSX_DEPLOYMENT_TARGET=10.4 -mmacosx-version-min=10.4 -isysroot /Developer/SDKs/MacOSX10.4u.sdk \
+        -arch ppc64 -o aprs-weather-submit-ppc64 -maltivec
 
 # Compile for 32-bit Intel.  The Core Solo is the earliest Intel CPU supported by macOS, so we can compile for i686 and assume MMX, SSE, and SSE2 support.  This might make our code a few nanoseconds faster.
-gcc $COMMON_ARGS -DMACOSX_DEPLOYMENT_TARGET=10.4 -mmacosx-version-min=10.4 -arch i686 -o aprs-weather-submit-i686 -isysroot /Developer/SDKs/MacOSX10.4u.sdk -march=pentium-m -mtune=generic -mmmx -msse -msse2 -mno-sse3 -mfpmath=sse -m32
+gcc $COMMON_ARGS -DMACOSX_DEPLOYMENT_TARGET=10.4 -mmacosx-version-min=10.4 -isysroot /Developer/SDKs/MacOSX10.4u.sdk \
+        -arch i686 -o aprs-weather-submit-i686 \
+        -march=pentium-m -mtune=generic -mmmx -msse -msse2 -mno-sse3 -mfpmath=sse -m32
 
 # Compile for 64-bit Intel.  The Core 2 Duo is the earliest Intel 64 CPU supported by macOS, so we can assume SSE3 will be available.  This may or may not make the app run a few nanoseconds faster.
-gcc $COMMON_ARGS -DMACOSX_DEPLOYMENT_TARGET=10.4 -mmacosx-version-min=10.4 -arch x86_64 -o aprs-weather-submit-x86_64 -isysroot /Developer/SDKs/MacOSX10.4u.sdk -march=nocona -mtune=generic -mmmx -msse -msse2 -msse3 -mfpmath=sse -m64
+gcc $COMMON_ARGS -DMACOSX_DEPLOYMENT_TARGET=10.4 -mmacosx-version-min=10.4 -isysroot /Developer/SDKs/MacOSX10.4u.sdk \
+        -arch x86_64 -o aprs-weather-submit-x86_64 \
+        -march=nocona -mtune=generic -mmmx -msse -msse2 -msse3 -mfpmath=sse -m64
 
 # Now, combine them all into one four-way binary!
-lipo -create aprs-weather-submit-ppc aprs-weather-submit-ppc64 aprs-weather-submit-i686 aprs-weather-submit-x86_64 -output aprs-weather-submit
+lipo -create aprs-weather-submit-ppc aprs-weather-submit-ppc64 aprs-weather-submit-i686 aprs-weather-submit-x86_64 \
+     -output aprs-weather-submit
 ```
 
 Copy this file to your newer Mac.
@@ -64,7 +71,8 @@ mv a.out aprs-weather-submit-arm64e
 
 # Build a six-way Universal/Universal 2 Binary
 mv aprs-weather-submit aprs-weather-submit-ppc-intel
-lipo -create aprs-weather-submit-ppc-intel aprs-weather-submit-arm64 aprs-weather-submit-arm64e -output aprs-weather-submit
+lipo -create aprs-weather-submit-ppc-intel aprs-weather-submit-arm64 aprs-weather-submit-arm64e \
+     -output aprs-weather-submit
 ```
 
 ##### Sign the Code
