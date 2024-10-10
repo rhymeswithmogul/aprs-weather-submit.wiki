@@ -32,14 +32,14 @@ curl 'https://keyserver.ubuntu.com/pks/lookup?op=get&search=0xee9de8a8ca2f3f8704
         | sudo tee /etc/apt/trusted.gpg.d/colincogle-launchpad.gpg > /dev/null
 
 # Create an APT source file.
-# NOTE:  If you are using a different version of Ubuntu, replace "noble" with your version name.
-# If you're using another Debian-based OS, [find and use the equivalent name](https://askubuntu.com/questions/445487/what-debian-version-are-the-different-ubuntu-versions-based-on#445496).
-echo "deb [signed-by=/etc/apt/trusted.gpg.d/colincogle-launchpad.gpg] https://ppa.launchpadcontent.net/signofzeta/aprs-weather-submit/ubuntu noble main" \
+echo "deb [signed-by=/etc/apt/trusted.gpg.d/colincogle-launchpad.gpg] https://ppa.launchpadcontent.net/signofzeta/aprs-weather-submit/ubuntu $(lsb_release -sc) main" \
         | sudo tee /etc/apt/sources.list.d/aprs-weather-submit.list
-echo "deb-src [signed-by=/etc/apt/trusted.gpg.d/colincogle-launchpad.gpg] https://ppa.launchpadcontent.net/signofzeta/aprs-weather-submit/ubuntu noble main" \
+echo "deb-src [signed-by=/etc/apt/trusted.gpg.d/colincogle-launchpad.gpg] https://ppa.launchpadcontent.net/signofzeta/aprs-weather-submit/ubuntu $(lsb_release -sc) main" \
         | sudo tee /etc/apt/sources.list.d/aprs-weather-submit.list
 sudo apt update && sudo apt install -y aprs-weather-submit
 ```
+
+The PPA only supports Ubuntu distributions.  If you're running another Debian-based distribution, you may need replace that call to `lsb_release` with [the equivalent Ubuntu name](https://askubuntu.com/questions/445487/what-debian-version-are-the-different-ubuntu-versions-based-on#445496).
 
 ### Installing a `.deb` file (Debian-based Linuxes)
 
