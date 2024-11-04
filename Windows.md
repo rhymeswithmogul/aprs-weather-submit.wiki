@@ -13,3 +13,13 @@ While I'm sure this app will compile on ARM just fine, I don't have the tools, r
 
 ## Roadmap
 Would it be possible to change my code to compile on older versions of Windows?  I wouldn't be opposed to including support for older versions of Windows, with proper `#ifdef`s in place.
+
+## Compilation Instructions
+Sometimes I forget, too.  The Makefiles won't work, and neither will `make.bat` (that requires OpenWatcom).  Install some form of GCC and do something like this:
+
+```cmd
+C:\> C:\mingw32\bin\gcc -O0 -g3 -pipe -DHAVE_APRSIS_SUPPORT -DDEBUG src\*.c -lm -lws2_32 -o aprs-weather-submit_x86+debug.exe
+C:\> C:\mingw32\bin\gcc -O3 -s -fomit-frame-pointer -pipe -DHAVE_APRSIS_SUPPORT src\*.c -lm -lws2_32 -o aprs-weather-submit_x86.exe
+C:\> C:\mingw64\bin\gcc -O0 -g3 -pipe -DHAVE_APRSIS_SUPPORT -DDEBUG src\*.c -lm -lws2_32 -o aprs-weather-submit_x64+debug.exe
+C:\> C:\mingw64\bin\gcc -O3 -s -fomit-frame-pointer -pipe -DHAVE_APRSIS_SUPPORT src\*.c -lm -lws2_32 -o aprs-weather-submit_x64.exe
+```
