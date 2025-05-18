@@ -18,8 +18,12 @@ Would it be possible to change my code to compile on older versions of Windows? 
 Sometimes I forget, too.  The Makefiles won't work, and neither will `make.bat` (that requires OpenWatcom).  Install some form of GCC and do something like this:
 
 ```cmd
-C:\> C:\mingw32\bin\gcc -O0 -g3 -pipe -DHAVE_APRSIS_SUPPORT -DDEBUG src\*.c -lm -lws2_32 -o aprs-weather-submit_x86+debug.exe
-C:\> C:\mingw32\bin\gcc -O3 -s -fomit-frame-pointer -pipe -DHAVE_APRSIS_SUPPORT src\*.c -lm -lws2_32 -o aprs-weather-submit_x86.exe
-C:\> C:\mingw64\bin\gcc -O0 -g3 -pipe -DHAVE_APRSIS_SUPPORT -DDEBUG src\*.c -lm -lws2_32 -o aprs-weather-submit_x64+debug.exe
-C:\> C:\mingw64\bin\gcc -O3 -s -fomit-frame-pointer -pipe -DHAVE_APRSIS_SUPPORT src\*.c -lm -lws2_32 -o aprs-weather-submit_x64.exe
+C:\> C:\mingw32\bin\gcc -O2 -g3 -pipe -D_WIN32 -DHAVE_APRSIS_SUPPORT -DDEBUG src\*.c -lm -lws2_32 -o aprs-weather-submit_x86+debug.exe
+C:\> C:\mingw32\bin\gcc -O2 -s -D_WIN32 -flto -fomit-frame-pointer -pipe -DHAVE_APRSIS_SUPPORT src\*.c -lm -lws2_32 -o aprs-weather-submit_x86.exe
+C:\> C:\mingw64\bin\gcc -O2 -g3 -pipe -D_WIN32 -DHAVE_APRSIS_SUPPORT -DDEBUG src\*.c -lm -lws2_32 -o aprs-weather-submit_x64+debug.exe
+C:\> C:\mingw64\bin\gcc -O2 -s -flto -fomit-frame-pointer -pipe -D_WIN32 -DHAVE_APRSIS_SUPPORT src\*.c -lm -lws2_32 -o aprs-weather-submit_x64.exe
 ```
+
+Then, open the files in Resource Hacker and attach the compiled resources.
+
+Finally, sign and timestamp them.
