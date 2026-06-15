@@ -1,10 +1,14 @@
 # `aprs-weather-submit` on DOS
-Why?  I don't know.  I wanted to see if I could do it, and I did.
+Why?  I don't know.  I wanted to see if I could do it, and I did.  However, in the ham spirit where nothing is too old, now you can run my app on a PC from 1982!
 
 ## System Requirements
 A system running MS-DOS, FreeDOS, or your other favorite DOS variant;  or, any version of Microsoft Windows that supports running 16-bit code.  (However, anyone running Windows Vista or newer should use the Windows builds instead!)
 
-The binary release is compiled for the Intel 8086, so it will run on anything from the oldest IBM PC to the latest x86 processors.  The x86S architecture is not supported by the DOS build.
+The binary release is compiled for the Intel 8086, so it will run on anything from the IBM PC (1982) to the latest x86_64 processors.
+
+You will need 128 KB of memory to run the app.  I tried on a 64 KB system and it said the program was to big to fit into memory.
+
+![Screenshot: aprs-weather-submit running on PC-DOS 3.1](https://raw.githubusercontent.com/rhymeswithmogul/aprs-weather-submit/refs/heads/main/.github/dos.png "A virtual IBM PC with 128 KB of memory running in 86Box 6.0")
 
 ## Limitations
 I had to make some sacrifices to get this to compile for DOS.  Namely, all APRS-IS support is automatically disabled when compiling on DOS.
@@ -12,6 +16,8 @@ I had to make some sacrifices to get this to compile for DOS.  Namely, all APRS-
 Additionally, due to filesystem limitations, the compiled binary should be called APRSWX.EXE.
 
 ## Compiling
+You will need a lot more than 128 KB to compile this app.
+
 1. Download and install the OpenWatcom compiler.
 2. Download and extract the source code.
 3. Run MAKE.BAT.
